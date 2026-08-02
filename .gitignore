@@ -68,3 +68,6 @@ htmlcov/
 .claude/settings.local.json
 Thumbs.db
 desktop.ini
+
+# Phase 0 throwaway environment
+.venv-discovery/
