@@ -148,7 +148,7 @@ Fill in as you go.
 | 1 | Weigh-in cadence | **Sparse and MANUAL.** Zero weigh-ins in the 3-day window; last was 2026-07-28, `sourceType: "MANUAL"`. See the note below — this affects the projection feature | 2026-08-02 |
 | 1 | Activities in window | `[]` — endpoint healthy, simply no activities logged in 3 days. **Not** an unsupported metric | 2026-08-02 |
 | 2 | Nutracheck writes to HealthKit | **YES — `Dietary Energy` present in the write list** | 2026-08-02 |
-| 2 | Which nutrition types it writes | *pending — need the rest of the list (protein / carbs / fat) to know if macros are viable* | |
+| 2 | Which nutrition types it writes | **All enabled:** Active Energy, Carbohydrates, Dietary Energy, Dietary Sugar, Fiber, Protein, Saturated Fat, Sodium, Total Fat, Water, Workouts. Macros are fully viable | 2026-08-02 |
 | 2 | End-to-end proof (log 137 kcal, see it in Health) | *pending — permission granted is not the same as data written* | |
 | 3 | Real export path | | |
 | 3 | Automation name | | |
@@ -174,6 +174,38 @@ noise that makes daily weighing feel useless.
 
 Everything else on the Energy page — calories in, calories out, net, rolling average,
 cumulative deficit — works without any weigh-ins.
+
+### Note — Nutracheck also writes Active Energy and Workouts. Never ingest those.
+
+Nutracheck's write list includes **Active Energy** and **Workouts**, and its own
+description says it sends "daily nutrient and energy expenditure data". That is
+Nutracheck's *own* estimate of calories burned, derived from its exercise diary.
+
+Calories out comes from Garmin's `totalKilocalories` and from nowhere else. If the
+nutrition reader ever ingested Active Energy from the export it would create a second,
+competing calories-out figure — and any attempt to reconcile them would produce an
+energy balance that is wrong in a way that looks plausible.
+
+**The parser allow-lists the metrics it reads** rather than consuming everything in the
+file. Dietary Energy, Carbohydrates, Protein, Total Fat, Saturated Fat, Dietary Sugar,
+Fiber and Sodium are in. Active Energy, Workouts and Water are explicitly out.
+
+### Note — carbohydrates: half the question is answered
+
+Nutracheck **does** write `Carbohydrates` into HealthKit, so the data exists. Whether
+Health Auto Export can *export* it is still open — carbohydrates is absent from the
+vendor's published 34-metric nutrition list. HealthKit having the data does not mean
+the exporter surfaces it.
+
+This is still a Phase 0 item 3 check: run one export and grep the JSON. If it is
+missing, `carbs_g` stays null from the folder source and can be filled by manual entry.
+
+### Note — sodium, not salt
+
+The write list confirms **Sodium**, matching HealthKit's native type. Nutracheck's own
+UI reports salt. The design stores `sodium_mg` and derives salt for display via
+`salt_g = sodium_mg × 2.5 / 1000`. Storing the sodium figure into a "salt" column would
+understate it by 2.5×.
 
 ### Note — `previousDateWeight` is a useful fallback
 

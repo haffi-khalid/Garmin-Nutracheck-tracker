@@ -237,17 +237,25 @@ automations are not in the free or Basic tiers) → iCloud Drive →
 `C:\Users\ASDF\iCloudDrive\AutoExport\<automation name>\` → bind-mounted into `ingest`
 **read-only**.
 
-**Two links in this chain are unverified and are Phase 0 blockers:**
+**Link 1 — RESOLVED (Phase 0, 2026-08-02).** Nutracheck *does* write nutrition to
+HealthKit, contrary to all public documentation. Its write list, all enabled:
+Active Energy, **Carbohydrates**, **Dietary Energy**, Dietary Sugar, Fiber, Protein,
+Saturated Fat, **Sodium**, Total Fat, Water, Workouts. The app's own description reads:
+it sends Apple Health daily nutrient and energy expenditure data from the diary. Macros
+are fully viable, and `sodium` (not salt) is confirmed as the native type.
 
-1. **That Nutracheck writes dietary energy and macros to HealthKit at all.** All public
-   documentation describes only the inbound direction (activity and workouts *into*
-   Nutracheck); the one documented outbound calorie flow is to *Fitbit*. Verify via
-   iOS Settings → Health → Data Access & Devices → Nutracheck → "Allow to write". If it
-   does not write, `manual_nutrition` becomes the primary path and this section is
-   replaced.
-2. **That the exporter emits carbohydrates.** Its published supported-metrics list
-   includes dietary energy, protein, total fat, saturated fat, fibre, sugar and sodium
-   — but not carbohydrates. `carbs_g` is nullable and no UI element may require it.
+**Link 2 — still open.** HealthKit *holding* carbohydrates does not mean Health Auto
+Export *emits* it; carbohydrates is absent from the vendor's published 34-metric
+nutrition list. `carbs_g` stays nullable and no UI element may require it. Settled by
+inspecting one real export.
+
+**The parser allow-lists metrics; it does not consume the whole file.** Nutracheck also
+writes **Active Energy** and **Workouts** — its own estimate of calories burned from its
+exercise diary. Calories out comes from Garmin's `totalKilocalories` and nowhere else.
+Ingesting Active Energy would create a second, competing calories-out figure and yield
+an energy balance that is wrong in a way that looks plausible. In: Dietary Energy,
+Carbohydrates, Protein, Total Fat, Saturated Fat, Dietary Sugar, Fiber, Sodium.
+Out: Active Energy, Workouts, Water.
 
 Nutracheck offers no public API and refuses data export, so Apple Health is the only
 viable automated path. Recorded here so the constraint is not rediscovered later.
@@ -578,10 +586,11 @@ partitioning, archival or retention policy. Stated only to keep the question clo
 
 ## 18. Risks
 
-0. **Nutracheck may not write nutrition to Apple Health at all.** No public source
-   confirms the outbound direction; the documented outbound calorie flow is to Fitbit.
-   If false, `manual_nutrition` becomes primary and Phase 2 is replaced by a
-   Shortcuts-based or manual route. **Phase 0 check.**
+0. ~~**Nutracheck may not write nutrition to Apple Health**~~ — **RESOLVED (Phase 0).**
+   It does, including Dietary Energy, Carbohydrates, Protein, Total Fat, Saturated Fat,
+   Sugar, Fiber and Sodium. The published documentation was simply wrong. Phase 2
+   proceeds as designed. New sub-risk: Nutracheck also writes Active Energy and
+   Workouts, which must never be ingested — see §9.
 0a. **Garmin account lockout is the highest-impact risk.** SSO rate limiting is
    per-account and has blocked accounts — website and phone app included — for 48h+
    after a handful of failed logins. The §8 circuit breaker is not optional.
