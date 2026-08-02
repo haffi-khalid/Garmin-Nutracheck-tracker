@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block title %}Energy — Garmin Console{% endblock %}
+{% block content %}
+
+{% if not has_data %}
+  <div class="empty">
+    <h2>No data yet</h2>
+    <p>Nothing has been synced from Garmin. Run:</p>
+    <p><code>docker compose run --rm ingest sync</code></p>
+    <p>If that reports <code>auth_required</code>, run
+       <code>docker compose run --rm ingest login</code> first.</p>
+  </div>
+{% else %}
+
+  {% if breaker_open %}
+    <div class="banner bad">
+      <strong>Sync is paused.</strong> The auth circuit breaker is open until
+      {{ breaker_until }}. Syncing will not make any network call until then —
+      this is deliberate, because repeated failed logins can lock your Garmin
+      account for days. Run <code>docker compose run --rm ingest login</code>,
+      which clears the block on success.
+    </div>
+  {% elif failed_endpoints %}
+    <div class="banner warn">
+      <strong>Some data may be stale.</strong> These endpoints failed in the last
+      sync: {{ failed_endpoints|join(', ') }}.
+    </div>
+  {% endif %}
+
+  {% if not has_nutrition %}
+    <div class="banner warn">
+      <strong>No calorie data yet.</strong> Everything below shows expenditure
+      only — net energy, the rolling average and the cumulative deficit all need
+      intake, and they show “—” rather than assuming you ate nothing.
+      Set up the Health Auto Export bridge, or enter days manually, to fill this in.
+    </div>
+  {% endif %}
+
+  <div class="tiles">
+    <div class="tile">
+      <div class="label">Yesterday net</div>
+      {% if yesterday_net is not none %}
+        <div class="value">{{ '%+.0f'|format(yesterday_net) }}</div>
+        <div class="note">kcal {{ 'deficit' if yesterday_net < 0 else 'surplus' }}</div>
+      {% else %}
+        <div class="value none">—</div>
+        <div class="note">needs both intake and expenditure</div>
+      {% endif %}
+    </div>
+
+    <div class="tile">
+      <div class="label">7-day average</div>
+      {% if rolling_latest is not none %}
+        <div class="value">{{ '%+.0f'|format(rolling_latest) }}</div>
+        <div class="note">kcal/day</div>
+      {% else %}
+        <div class="value none">—</div>
+        <div class="note">fewer than {{ min_coverage }} complete days logged</div>
+      {% endif %}
+    </div>
+
+    <div class="tile">
+      <div class="label">Cumulative</div>
+      {% if coverage.days_counted %}
+        <div class="value">{{ '%+,.0f'|format(cumulative.deficit_kcal) }}</div>
+        <div class="note">
+          over {{ coverage.days_counted }} of {{ coverage.days_total }} days
+          &middot; ≈ {{ '%+.2f'|format(cumulative.implied_kg) }} kg
+        </div>
+      {% else %}
+        <div class="value none">—</div>
+        <div class="note">no fully logged days in this window</div>
+      {% endif %}
+    </div>
+
+    <div class="tile">
+      <div class="label">Weight</div>
+      {% if latest_weight %}
+        <div class="value">{{ '%.1f'|format(latest_weight.kg) }}<span style="font-size:1rem"> kg</span></div>
+        <div class="note">
+          {{ latest_weight.date }}{% if latest_weight.carried %} · last known{% endif %}
+        </div>
+      {% else %}
+        <div class="value none">—</div>
+        <div class="note">no weigh-ins recorded</div>
+      {% endif %}
+    </div>
+
+    <div class="tile">
+      <div class="label">Projected goal</div>
+      {% if projection.ok %}
+        <div class="value" style="font-size:1.25rem">{{ projection.date }}</div>
+        <div class="note">
+          {{ projection.days }} days at {{ '%+.2f'|format(projection.kg_per_week) }} kg/week
+        </div>
+      {% else %}
+        <div class="value none">—</div>
+        <div class="note">{{ projection_explanation }}</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="chart">
+    <h2>Energy balance</h2>
+    <p class="caption">
+      Bars are calories in and out; the line is net. Gaps are days without a
+      complete food log — they are left blank rather than drawn as zero intake.
+      Faded bars are today, which is still accruing.
+    </p>
+    <div class="plot" data-figure='{{ energy_figure }}'></div>
+  </div>
+
+  <div class="chart">
+    <h2>Weight</h2>
+    <p class="caption">
+      {% if trend %}
+        Trend fitted by Theil–Sen regression over {{ trend.n_readings }} weigh-ins
+        spanning {{ trend_span_days }} days: {{ '%+.2f'|format(trend.kg_per_week) }} kg/week.
+        Robust to the odd heavy reading in a way least-squares is not.
+      {% else %}
+        No trend line: it needs at least {{ min_weights }} real weigh-ins spanning
+        {{ min_span }} days. Hollow markers are the last known weight carried
+        forward, not measurements, and are excluded from any fit.
+      {% endif %}
+    </p>
+    <div class="plot" data-figure='{{ weight_figure }}'></div>
+  </div>
+
+  <p style="font-size:.82rem;color:var(--muted)">
+    Projections use 7,700 kcal/kg (the 1958 Wishnofsky rule). It ignores the fall
+    in energy expenditure as weight drops, so it flatters long horizons — treat
+    the date as indicative. The scale trend is authoritative here; the logged
+    deficit is shown only as a cross-check{% if deficit_rate is not none %},
+    and currently implies {{ '%+.2f'|format(deficit_rate) }} kg/week{% endif %}.
+  </p>
+
+{% endif %}
+{% endblock %}

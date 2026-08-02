@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Garmin Console{% endblock %}</title>
+<script src="/static/plotly.min.js"></script>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1a1c1e; --muted: #5f6368;
+    --card: #f6f7f9; --border: #e2e5e9;
+    --warn-bg: #fff4e5; --warn-fg: #8a5300; --warn-border: #f0c48a;
+    --bad-bg: #fdecea; --bad-fg: #9b1c14; --bad-border: #f2b8b3;
+    --good: #1e7b34;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181c; --fg: #e6e8eb; --muted: #9aa0a6;
+      --card: #1f2226; --border: #2c3036;
+      --warn-bg: #33280f; --warn-fg: #f0c48a; --warn-border: #5c4718;
+      --bad-bg: #3a1d1a; --bad-fg: #f2b8b3; --bad-border: #6b2b25;
+      --good: #6bbf7b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  header {
+    border-bottom: 1px solid var(--border); padding: .8rem 1.25rem;
+    display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap;
+  }
+  header h1 { font-size: 1.05rem; margin: 0; font-weight: 650; }
+  nav { display: flex; gap: .9rem; }
+  nav a { color: var(--muted); text-decoration: none; font-size: .92rem; }
+  nav a:hover, nav a.active { color: var(--fg); }
+  main { max-width: 1100px; margin: 0 auto; padding: 1.25rem; }
+  .banner {
+    padding: .7rem .9rem; border-radius: 7px; margin-bottom: 1rem;
+    font-size: .9rem; border: 1px solid;
+  }
+  .banner.warn { background: var(--warn-bg); color: var(--warn-fg); border-color: var(--warn-border); }
+  .banner.bad  { background: var(--bad-bg);  color: var(--bad-fg);  border-color: var(--bad-border); }
+  .tiles { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom: 1.25rem; }
+  .tile { background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: .9rem 1rem; }
+  .tile .label { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .tile .value { font-size: 1.6rem; font-weight: 620; margin: .15rem 0; font-variant-numeric: tabular-nums; }
+  .tile .note { font-size: .82rem; color: var(--muted); }
+  .tile .value.none { font-size: 1rem; font-weight: 500; color: var(--muted); }
+  .chart { background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: .6rem; margin-bottom: 1.25rem; }
+  .chart h2 { font-size: .95rem; margin: .3rem .5rem .1rem; font-weight: 600; }
+  .chart .caption { font-size: .82rem; color: var(--muted); margin: 0 .5rem .5rem; }
+  .plot { width: 100%; height: 340px; }
+  button {
+    font: inherit; padding: .4rem .8rem; border-radius: 6px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--card); color: var(--fg);
+  }
+  button:hover { border-color: var(--muted); }
+  code { background: var(--card); padding: .12em .4em; border-radius: 4px; font-size: .88em; }
+  .empty { text-align: center; padding: 2.5rem 1rem; color: var(--muted); }
+  .empty h2 { color: var(--fg); font-size: 1.1rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Garmin Console</h1>
+  <nav>
+    <a href="/" class="{{ 'active' if page == 'overview' }}">Overview</a>
+    <a href="/energy" class="{{ 'active' if page == 'energy' }}">Energy</a>
+  </nav>
+  <span style="margin-left:auto; font-size:.85rem; color:var(--muted)">
+    {{ sync_caption }}
+  </span>
+</header>
+<main>
+{% block content %}{% endblock %}
+</main>
+<script>
+  // Figures are embedded as JSON and rendered client-side.
+  document.querySelectorAll('[data-figure]').forEach(function (el) {
+    var fig = JSON.parse(el.getAttribute('data-figure'));
+    Plotly.newPlot(el, fig.data, fig.layout, {
+      displayModeBar: false, responsive: true
+    });
+  });
+</script>
+</body>
+</html>
