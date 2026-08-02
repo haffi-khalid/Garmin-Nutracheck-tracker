@@ -1,0 +1,21 @@
+# Normalise line endings to LF in the repository.
+#
+# This matters more than usual here: shell scripts and Docker entrypoints
+# checked out with CRLF fail inside Linux containers with an opaque
+# "exec format error" or "bad interpreter: /bin/sh^M". Forcing LF for
+# everything Docker touches avoids a class of bug that is painful to diagnose.
+* text=auto eol=lf
+
+# Files that must always be LF regardless of platform
+*.sh            text eol=lf
+*.py            text eol=lf
+*.yaml          text eol=lf
+*.yml           text eol=lf
+Dockerfile      text eol=lf
+*.dockerfile    text eol=lf
+.env.example    text eol=lf
+
+# Binary
+*.png binary
+*.jpg binary
+*.dump binary

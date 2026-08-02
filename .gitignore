@@ -1,0 +1,70 @@
+# ---------------------------------------------------------------------------
+# SECRETS — this repository is public. Nothing below may ever be committed.
+# ---------------------------------------------------------------------------
+
+# Environment / credentials
+.env
+.env.*
+!.env.example
+
+# Garmin OAuth token store. The refresh token grants persistent account access
+# WITHOUT MFA — treat this file exactly like a password.
+tokens/
+.garminconnect/
+garmin_tokens.json
+oauth*_token.json
+
+# Recorded API responses. Garmin responses contain health, activity, location
+# and account data, and VCR cassettes capture Authorization headers by default.
+tests/cassettes/
+**/*.cassette.yaml
+tests/fixtures/**/real/
+
+# Phase 0 discovery dumps — raw personal API payloads
+discovery/
+
+# Real Health Auto Export files (personal nutrition + biometric records)
+tests/fixtures/nutrition/real/
+
+# Kubernetes Secrets — base64 is encoding, not encryption
+k8s/**/secret*.yaml
+k8s/**/*-secret.yaml
+!k8s/**/secret.example.yaml
+
+# Helm values holding credentials
+charts/**/values-local.yaml
+charts/**/secrets.yaml
+
+# Database dumps and backups (contain all personal health data)
+*.dump
+*.sql
+*.sql.gz
+backups/
+
+# Screenshots for the setup guide may show real weight / calorie data
+docs/screenshots/
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---------------------------------------------------------------------------
+# Editors / OS
+# ---------------------------------------------------------------------------
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.example.json
+.idea/
+.claude/settings.local.json
+Thumbs.db
+desktop.ini
