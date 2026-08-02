@@ -10,14 +10,33 @@ Kubernetes and Helm — the multi-container split is deliberate, not accidental.
 
 | Phase | Scope | State |
 |---|---|---|
-| 0 | Discovery — what does Garmin actually return? Does Nutracheck write to HealthKit? | in progress |
-| 1a | Compose + Postgres + Alembic + health endpoints, end to end | **current** |
-| 1b | Full ingest, all endpoints, circuit breaker, backup/restore | |
-| 1c | Energy domain + Energy page | |
-| 1d | Training, Recovery, Overview, manual nutrition, Refresh | |
-| 2 | Health Auto Export nutrition reader | |
+| 0 | Discovery — what Garmin actually returns; does Nutracheck write to HealthKit? | ✅ done (2 optional checks outstanding) |
+| 1a | Compose + Postgres + Alembic + health endpoints, end to end | ✅ done |
+| 1b | Ingest, mappers, auth circuit breaker, `sync_run_step` | ✅ done |
+| 1c | Energy domain + Energy page | ✅ done |
+| 1d | Overview, Training, Recovery, manual nutrition, Refresh button | **next** |
+| 2 | Health Auto Export nutrition reader | blocked on Phase 0 item 3 |
 | 3 | Kubernetes manifests | |
 | 4 | Helm chart | |
+
+### Where to pick up
+
+**Working today:** `docker compose up` serves the Energy page at
+<http://localhost:8000/energy> with real Garmin data. `docker compose run --rm
+ingest sync` pulls fresh data. 101 tests pass.
+
+**Phase 1d is the next code:** the Overview, Training and Recovery pages, manual
+nutrition entry, and wiring the Refresh button to the `sync_run` queue
+(`web` inserts a `requested` row; `ingest sync --drain` consumes it).
+
+**Two things only you can do**, neither blocking Phase 1d:
+
+1. **Run one Health Auto Export automation** and check the real output path,
+   whether the JSON is nested, and whether it emits carbohydrates. This is the
+   last thing gating Phase 2 — see [docs/phase-0-checklist.md](docs/phase-0-checklist.md).
+2. **Weigh yourself, and set `TARGET_WEIGHT_KG` in `.env`.** The weight trend
+   needs 4 real weigh-ins spanning 21 days before it will draw a line, and the
+   goal projection needs a target. Both correctly show "—" until then.
 
 ## Quick start
 
