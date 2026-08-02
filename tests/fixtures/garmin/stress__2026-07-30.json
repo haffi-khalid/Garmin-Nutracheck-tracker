@@ -1,0 +1,66 @@
+{
+ "calendarDate": "2026-07-30",
+ "startTimestampGMT": "2026-07-29T23:00:00.0",
+ "endTimestampGMT": "2026-07-30T23:00:00.0",
+ "startTimestampLocal": "2026-07-30T00:00:00.0",
+ "endTimestampLocal": "2026-07-31T00:00:00.0",
+ "maxStressLevel": 97,
+ "avgStressLevel": 32,
+ "stressChartValueOffset": 1,
+ "stressChartYAxisOrigin": -1,
+ "stressValueDescriptorsDTOList": [
+  {
+   "index": 0,
+   "key": "timestamp"
+  },
+  {
+   "index": 1,
+   "key": "stressLevel"
+  }
+ ],
+ "stressValuesArray": [
+  [
+   1785366000000,
+   -2
+  ],
+  [
+   1785366180000,
+   97
+  ],
+  [
+   1785366360000,
+   -2
+  ]
+ ],
+ "bodyBatteryValueDescriptorsDTOList": [
+  {
+   "bodyBatteryValueDescriptorIndex": 0,
+   "bodyBatteryValueDescriptorKey": "timestamp"
+  },
+  {
+   "bodyBatteryValueDescriptorIndex": 1,
+   "bodyBatteryValueDescriptorKey": "bodyBatteryStatus"
+  },
+  {
+   "bodyBatteryValueDescriptorIndex": 2,
+   "bodyBatteryValueDescriptorKey": "bodyBatteryLevel"
+  }
+ ],
+ "bodyBatteryValuesArray": [
+  [
+   1785366000000,
+   "MEASURED",
+   5
+  ],
+  [
+   1785366180000,
+   "MEASURED",
+   5
+  ],
+  [
+   1785366360000,
+   "MEASURED",
+   5
+  ]
+ ]
+}

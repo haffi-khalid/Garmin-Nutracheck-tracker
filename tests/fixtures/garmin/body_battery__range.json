@@ -1,0 +1,197 @@
+[
+ {
+  "date": "2026-07-30",
+  "charged": 47,
+  "drained": 38,
+  "startTimestampGMT": "2026-07-29T23:00:00.0",
+  "endTimestampGMT": "2026-07-30T23:00:00.0",
+  "startTimestampLocal": "2026-07-30T00:00:00.0",
+  "endTimestampLocal": "2026-07-31T00:00:00.0",
+  "bodyBatteryValuesArray": [
+   [
+    1785366000000,
+    5
+   ],
+   [
+    1785394260000,
+    49
+   ],
+   [
+    1785395340000,
+    50
+   ]
+  ],
+  "bodyBatteryValueDescriptorDTOList": [
+   {
+    "bodyBatteryValueDescriptorIndex": 0,
+    "bodyBatteryValueDescriptorKey": "timestamp"
+   },
+   {
+    "bodyBatteryValueDescriptorIndex": 1,
+    "bodyBatteryValueDescriptorKey": "bodyBatteryLevel"
+   }
+  ],
+  "bodyBatteryDynamicFeedbackEvent": {
+   "eventTimestampGmt": "2026-07-30T22:49:58.0",
+   "bodyBatteryLevel": "LOW",
+   "feedbackShortType": "SLEEP_PREPARATION_RECOVERING_AND_INACTIVE",
+   "feedbackLongType": "SLEEP_PREPARATION_RECOVERING_AND_INACTIVE_AND_BB_LOW_MORNING_AND_NOW"
+  },
+  "bodyBatteryActivityEvent": [
+   {
+    "eventType": "SLEEP",
+    "eventStartTimeGmt": "2026-07-30T00:15:04.0",
+    "timezoneOffset": 3600000,
+    "durationInMilliseconds": 24360000,
+    "bodyBatteryImpact": 44,
+    "feedbackType": "NONE",
+    "shortFeedback": "NONE"
+   },
+   {
+    "eventType": "RECOVERY",
+    "eventStartTimeGmt": "2026-07-30T09:02:13.0",
+    "timezoneOffset": 3600000,
+    "durationInMilliseconds": 4620000,
+    "bodyBatteryImpact": 2,
+    "feedbackType": "RECOVERY_LONG_BODY_BATTERY_INCREASE",
+    "shortFeedback": "LONG_RESTFUL_PERIOD"
+   }
+  ],
+  "endOfDayBodyBatteryDynamicFeedbackEvent": {
+   "eventTimestampGmt": "2026-07-30T02:58:22.0",
+   "bodyBatteryLevel": "MODERATE",
+   "feedbackShortType": "SLEEP_TIME_PASSED_STRESSFUL_AND_INACTIVE",
+   "feedbackLongType": "SLEEP_TIME_PASSED_STRESSFUL_AND_INACTIVE"
+  }
+ },
+ {
+  "date": "2026-07-31",
+  "charged": 63,
+  "drained": 61,
+  "startTimestampGMT": "2026-07-30T23:00:00.0",
+  "endTimestampGMT": "2026-07-31T23:00:00.0",
+  "startTimestampLocal": "2026-07-31T00:00:00.0",
+  "endTimestampLocal": "2026-08-01T00:00:00.0",
+  "bodyBatteryValuesArray": [
+   [
+    1785453840000,
+    13
+   ],
+   [
+    1785480840000,
+    70
+   ],
+   [
+    1785481560000,
+    71
+   ]
+  ],
+  "bodyBatteryValueDescriptorDTOList": [
+   {
+    "bodyBatteryValueDescriptorIndex": 0,
+    "bodyBatteryValueDescriptorKey": "timestamp"
+   },
+   {
+    "bodyBatteryValueDescriptorIndex": 1,
+    "bodyBatteryValueDescriptorKey": "bodyBatteryLevel"
+   }
+  ],
+  "bodyBatteryDynamicFeedbackEvent": {
+   "eventTimestampGmt": "2026-07-31T21:19:58.0",
+   "bodyBatteryLevel": "MODERATE",
+   "feedbackShortType": "SLEEP_PREPARATION_RECOVERING_AND_INACTIVE",
+   "feedbackLongType": "SLEEP_PREPARATION_RECOVERING_AND_INACTIVE"
+  },
+  "bodyBatteryActivityEvent": [
+   {
+    "eventType": "SLEEP",
+    "eventStartTimeGmt": "2026-07-30T23:53:58.0",
+    "timezoneOffset": 3600000,
+    "durationInMilliseconds": 21420000,
+    "bodyBatteryImpact": 51,
+    "feedbackType": "NONE",
+    "shortFeedback": "NONE"
+   },
+   {
+    "eventType": "NAP",
+    "eventStartTimeGmt": "2026-07-31T06:52:42.0",
+    "timezoneOffset": 3600000,
+    "durationInMilliseconds": 1320000,
+    "bodyBatteryImpact": 1,
+    "feedbackType": "NAP_RECOVERING_BODY_BATTERY_INCREASE",
+    "shortFeedback": "RESTFUL_NAP"
+   },
+   {
+    "eventType": "RECOVERY",
+    "eventStartTimeGmt": "2026-07-31T10:12:47.0",
+    "timezoneOffset": 3600000,
+    "durationInMilliseconds": 4200000,
+    "bodyBatteryImpact": 2,
+    "feedbackType": "RECOVERY_LONG_BODY_BATTERY_INCREASE",
+    "shortFeedback": "LONG_RESTFUL_PERIOD"
+   }
+  ],
+  "endOfDayBodyBatteryDynamicFeedbackEvent": {
+   "eventTimestampGmt": "2026-07-31T22:52:03.0",
+   "bodyBatteryLevel": "MODERATE",
+   "feedbackShortType": "SLEEP_TIME_PASSED_RECOVERING_AND_INACTIVE",
+   "feedbackLongType": "SLEEP_TIME_PASSED_RECOVERING_AND_INACTIVE"
+  }
+ },
+ {
+  "date": "2026-08-01",
+  "charged": 75,
+  "drained": 70,
+  "startTimestampGMT": "2026-07-31T23:00:00.0",
+  "endTimestampGMT": "2026-08-01T23:00:00.0",
+  "startTimestampLocal": "2026-08-01T00:00:00.0",
+  "endTimestampLocal": "2026-08-02T00:00:00.0",
+  "bodyBatteryValuesArray": [
+   [
+    1785538800000,
+    16
+   ],
+   [
+    1785567240000,
+    87
+   ],
+   [
+    1785567780000,
+    88
+   ]
+  ],
+  "bodyBatteryValueDescriptorDTOList": [
+   {
+    "bodyBatteryValueDescriptorIndex": 0,
+    "bodyBatteryValueDescriptorKey": "timestamp"
+   },
+   {
+    "bodyBatteryValueDescriptorIndex": 1,
+    "bodyBatteryValueDescriptorKey": "bodyBatteryLevel"
+   }
+  ],
+  "bodyBatteryDynamicFeedbackEvent": {
+   "eventTimestampGmt": "2026-08-01T20:35:00.0",
+   "bodyBatteryLevel": "MODERATE",
+   "feedbackShortType": "SLEEP_PREPARATION_BALANCED_AND_INACTIVE",
+   "feedbackLongType": "SLEEP_PREPARATION_BALANCED_AND_INACTIVE"
+  },
+  "bodyBatteryActivityEvent": [
+   {
+    "eventType": "SLEEP",
+    "eventStartTimeGmt": "2026-08-01T00:14:42.0",
+    "timezoneOffset": 3600000,
+    "durationInMilliseconds": 24360000,
+    "bodyBatteryImpact": 71,
+    "feedbackType": "NONE",
+    "shortFeedback": "NONE"
+   }
+  ],
+  "endOfDayBodyBatteryDynamicFeedbackEvent": {
+   "eventTimestampGmt": "2026-08-01T01:31:09.0",
+   "bodyBatteryLevel": "HIGH",
+   "feedbackShortType": "SLEEP_TIME_PASSED_RECOVERING_AND_INACTIVE",
+   "feedbackLongType": "SLEEP_TIME_PASSED_RECOVERING_AND_INACTIVE"
+  }
+ }
+]

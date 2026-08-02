@@ -1,0 +1,15 @@
+{
+ "statisticsStartDate": "2026-07-31",
+ "statisticsEndDate": "2026-07-31",
+ "allMetrics": {
+  "metricsMap": {
+   "WELLNESS_RESTING_HEART_RATE": [
+    {
+     "value": 55.0,
+     "calendarDate": "2026-07-31"
+    }
+   ]
+  }
+ },
+ "groupedMetrics": null
+}

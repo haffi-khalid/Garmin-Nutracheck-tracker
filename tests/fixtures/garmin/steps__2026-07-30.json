@@ -1,0 +1,26 @@
+[
+ {
+  "startGMT": "2026-07-29T23:00:00.0",
+  "endGMT": "2026-07-29T23:15:00.0",
+  "steps": 208,
+  "pushes": 0,
+  "primaryActivityLevel": "active",
+  "activityLevelConstant": false
+ },
+ {
+  "startGMT": "2026-07-29T23:15:00.0",
+  "endGMT": "2026-07-29T23:30:00.0",
+  "steps": 0,
+  "pushes": 0,
+  "primaryActivityLevel": "sedentary",
+  "activityLevelConstant": true
+ },
+ {
+  "startGMT": "2026-07-29T23:30:00.0",
+  "endGMT": "2026-07-29T23:45:00.0",
+  "steps": 0,
+  "pushes": 0,
+  "primaryActivityLevel": "sedentary",
+  "activityLevelConstant": true
+ }
+]

@@ -1,0 +1,37 @@
+{
+ "startTimestampGMT": "2026-07-30T23:00:00.0",
+ "endTimestampGMT": "2026-07-31T23:00:00.0",
+ "startTimestampLocal": "2026-07-31T00:00:00.0",
+ "endTimestampLocal": "2026-08-01T00:00:00.0",
+ "floorsValueDescriptorDTOList": [
+  {
+   "index": 0,
+   "key": "startTimeGMT"
+  },
+  {
+   "index": 1,
+   "key": "endTimeGMT"
+  },
+  {
+   "index": 2,
+   "key": "floorsAscended"
+  }
+ ],
+ "floorValuesArray": [
+  [
+   "2026-07-30T23:00:00.0",
+   "2026-07-30T23:15:00.0",
+   0
+  ],
+  [
+   "2026-07-30T23:15:00.0",
+   "2026-07-30T23:30:00.0",
+   0
+  ],
+  [
+   "2026-07-30T23:30:00.0",
+   "2026-07-30T23:45:00.0",
+   0
+  ]
+ ]
+}

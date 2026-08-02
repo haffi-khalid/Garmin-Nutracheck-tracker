@@ -1,0 +1,29 @@
+[
+ {
+  "calendarDate": "2026-07-30",
+  "timestamp": "2026-07-30T07:01:58.0",
+  "timestampLocal": "2026-07-30T08:01:58.0",
+  "level": "LOW",
+  "score": 48,
+  "sleepScore": 57,
+  "sleepScoreFactorPercent": 38,
+  "sleepScoreFactorFeedback": "POOR",
+  "recoveryTime": 44,
+  "recoveryTimeFactorPercent": 98,
+  "recoveryTimeFactorFeedback": "GOOD",
+  "acwrFactorPercent": 100,
+  "acwrFactorFeedback": "VERY_GOOD",
+  "acuteLoad": 148,
+  "stressHistoryFactorPercent": 77,
+  "stressHistoryFactorFeedback": "GOOD",
+  "hrvFactorPercent": 79,
+  "hrvFactorFeedback": "GOOD",
+  "hrvWeeklyAverage": 48,
+  "sleepHistoryFactorPercent": 57,
+  "sleepHistoryFactorFeedback": "MODERATE",
+  "validSleep": true,
+  "inputContext": "AFTER_WAKEUP_RESET",
+  "primaryActivityTracker": true,
+  "recoveryTimeChangePhrase": "NO_CHANGE_SLEEP"
+ }
+]

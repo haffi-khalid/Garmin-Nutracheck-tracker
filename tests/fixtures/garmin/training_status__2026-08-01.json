@@ -1,0 +1,79 @@
+{
+ "mostRecentVO2Max": {
+  "generic": {
+   "calendarDate": "2026-07-26",
+   "vo2MaxPreciseValue": 38.22,
+   "vo2MaxValue": 31.91,
+   "fitnessAge": null,
+   "fitnessAgeDescription": null,
+   "maxMetCategory": 0
+  },
+  "cycling": null,
+  "heatAltitudeAcclimation": {
+   "calendarDate": "2026-08-01",
+   "altitudeAcclimationDate": "2026-08-01",
+   "previousAltitudeAcclimationDate": "2026-08-01",
+   "heatAcclimationDate": "2026-08-01",
+   "previousHeatAcclimationDate": "2026-08-01",
+   "altitudeAcclimation": 0,
+   "previousAltitudeAcclimation": 0,
+   "heatAcclimationPercentage": 0,
+   "previousHeatAcclimationPercentage": 0,
+   "heatTrend": null,
+   "altitudeTrend": null,
+   "currentAltitude": 25,
+   "previousAltitude": 0,
+   "acclimationPercentage": 0,
+   "previousAcclimationPercentage": 0,
+   "altitudeAcclimationLocalTimestamp": "2026-08-01T23:57:41.0"
+  }
+ },
+ "mostRecentTrainingLoadBalance": {
+  "metricsTrainingLoadBalanceDTOMap": {
+   "3631072350": {
+    "calendarDate": "2026-08-01",
+    "monthlyLoadAerobicLow": 412.29343,
+    "monthlyLoadAerobicHigh": 104.77968,
+    "monthlyLoadAnaerobic": 244.54446,
+    "monthlyLoadAerobicLowTargetMin": 197,
+    "monthlyLoadAerobicLowTargetMax": 416,
+    "monthlyLoadAerobicHighTargetMin": 372,
+    "monthlyLoadAerobicHighTargetMax": 591,
+    "monthlyLoadAnaerobicTargetMin": 0,
+    "monthlyLoadAnaerobicTargetMax": 262
+   }
+  }
+ },
+ "mostRecentTrainingStatus": {
+  "latestTrainingStatusData": {
+   "3631072350": {
+    "calendarDate": "2026-08-01",
+    "sinceDate": "2026-07-31",
+    "weeklyTrainingLoad": null,
+    "trainingStatus": 5,
+    "timestamp": 1785570964000,
+    "loadTunnelMin": null,
+    "loadTunnelMax": null,
+    "loadLevelTrend": null,
+    "sport": null,
+    "subSport": null,
+    "fitnessTrendSport": "NONE",
+    "fitnessTrend": 0,
+    "trainingPaused": false,
+    "acuteTrainingLoadDTO": {
+     "acwrPercent": 12,
+     "acwrStatus": "LOW",
+     "acwrStatusFeedback": "FEEDBACK_1",
+     "dailyTrainingLoadAcute": 79,
+     "maxTrainingLoadChronic": 330.0,
+     "minTrainingLoadChronic": 176.0,
+     "dailyTrainingLoadChronic": 220,
+     "dailyAcuteChronicWorkloadRatio": 0.3
+    }
+   }
+  },
+  "showSelector": false,
+  "lastPrimarySyncDate": "2026-08-01"
+ },
+ "heatAltitudeAcclimationDTO": null
+}
