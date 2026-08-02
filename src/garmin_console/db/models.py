@@ -337,6 +337,10 @@ class TrainingStatus(Base):
 
     date: Mapped[date_type] = mapped_column(Date, primary_key=True)
     vo2max: Mapped[float | None] = mapped_column(Float)
+    # Garmin returns a numeric code here, not a label -- a live sync produced
+    # "5". The raw value is stored as-is; translating codes to names ("Productive",
+    # "Maintaining", ...) is a display concern for the Training page, and the
+    # mapping should be built from observed values rather than guessed.
     training_status: Mapped[str | None] = mapped_column(String(48))
     weekly_training_load: Mapped[float | None] = mapped_column(Float)
     load_tunnel_min: Mapped[float | None] = mapped_column(Float)
