@@ -316,8 +316,17 @@ change in Garmin's semantics surfaces on day one rather than month three.
 with weekly weigh-ins yields a slope ~7× too steep. Requires ≥ `MIN_WEIGHTS_FOR_TREND`
 (4) weigh-ins spanning ≥ 21 days, else returns `None`. OLS is rejected: with ~12 sparse
 points one clothed weigh-in shifts the slope enough to move the goal date by months.
-Ingested weights outside 30–300 kg are rejected as unit errors (several Garmin
-endpoints return grams).
+
+**Confirmed in Phase 0: Garmin returns weight in GRAMS.** A sampled value of
+`116699.0` is 116.7 kg. The ingester divides by 1000, and weights outside 30–300 kg
+*after* conversion are rejected as unit errors. Had this gone unnoticed the entire
+Energy page would have been silently absurd.
+
+Also confirmed: weigh-ins are **sparse and manually entered** — zero in the sampled
+3-day window, the most recent carrying `sourceType: "MANUAL"`. The trend and
+projection therefore stay `None` until enough weigh-ins accumulate, which is the
+correct behaviour rather than a bug. The weigh-in endpoint's `previousDateWeight`
+field is ingested separately so "last known weight" survives an empty window.
 
 **Projected goal date** returns `ProjectionResult(date | None, reason)`. Explicit
 `None` cases: `NO_TARGET`, `TARGET_REACHED`, `NO_DEFICIT` (no division by zero),
@@ -334,10 +343,23 @@ The UI caveat says so, rather than merely calling the projection "indicative".
 
 Weekly volume and load aggregates, acute:chronic ratio, VO2 max trend.
 
+**Phase 0 correction: VO2 max does not come from `get_max_metrics`.** That endpoint
+returns `[]` for this account. VO2 max lives at
+`training_status.mostRecentVO2Max.generic.vo2MaxPreciseValue` (35.3 when sampled).
+`get_max_metrics` is dropped from the ingest set.
+
 ### Recovery
 
-HRV against its baseline band, resting HR trend, sleep-stage distribution, and a
-composite readiness indicator from HRV, sleep score and body battery.
+HRV against its baseline band, resting HR trend, and sleep-stage distribution.
+
+**Phase 0 correction: readiness is not computed.** Garmin supplies it directly —
+`get_training_readiness` returns `score`, `level`, `acuteLoad`, `hrvWeeklyAverage`,
+`recoveryTime` and per-factor contributions. Using Garmin's own figure is both less
+code and more consistent with what the watch and phone app show, so the planned
+composite of HRV + sleep score + body battery is dropped.
+
+Sleep score is at `dailySleepDTO.sleepScores.overall.value`; overnight HRV is at the
+sleep payload's top-level `avgOvernightHrv`, not inside `dailySleepDTO`.
 
 ## 11. Web UI
 
@@ -568,8 +590,20 @@ partitioning, archival or retention policy. Stated only to keep the question clo
 0c. **Health Auto Export automations need Premium and an unlocked phone**, and iOS
    decides when they actually run. A day's nutrition may not land until the next
    morning, or at all if the phone stayed locked.
-1. **`garminconnect` API surface drift** — method names verified against the installed
-   version in Phase 0, never assumed.
+1. ~~**`garminconnect` API surface drift**~~ — **RESOLVED (Phase 0).** All 19 method
+   names verified present in 0.3.8. Two mapping corrections found: VO2 max comes from
+   `training_status`, not `get_max_metrics` (which returns `[]`); readiness comes from
+   `get_training_readiness` rather than being computed.
+1a. **`calories_out` semantics — RESOLVED.** `totalKilocalories` = `activeKilocalories`
+   + `bmrKilocalories` exactly (2898.0 = 214.0 + 2684.0, delta 0.0). The ingest-time
+   assertion stays, to catch a future change in Garmin's semantics.
+1b. **Weight unit — RESOLVED: grams.** See §10. Also note `consumedKilocalories` is
+   `null` in Garmin's daily summary, confirming Garmin holds no nutrition data for this
+   account — the Nutracheck bridge really is the only route for calories in.
+1c. **Empty ≠ unsupported — demonstrated.** `activities` returned `[]` simply because
+   no activity was logged in the sampled window, while the endpoint was healthy. This
+   is exactly the case `sync_run_step` exists to distinguish; without it the Training
+   page would hide itself and look broken.
 2. **Export JSON shape, file path and metric coverage unconfirmed** — the vendor
    documents the *REST API* shape; the iCloud *file* export is a separate feature.
    Carbohydrates is absent from the published metric list. Phase 0 checks.

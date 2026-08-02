@@ -139,10 +139,14 @@ Fill in as you go.
 
 | # | Question | Answer | Date |
 |---|---|---|---|
-| 1 | Garmin login works non-interactively | | |
-| 1 | `active + bmr == total` holds | | |
-| 1 | Weight unit (kg / g) | | |
-| 1 | Metrics this watch reports | | |
+| 1 | Garmin login works non-interactively | **YES** — login succeeded, tokens cached, all 19 methods present in 0.3.8 | 2026-08-02 |
+| 1 | `active + bmr == total` holds | **YES, exactly.** 2898.0 = 214.0 + 2684.0, delta 0.0. Use `totalKilocalories` as `calories_out` | 2026-08-02 |
+| 1 | Weight unit (kg / g) | **GRAMS.** `116699.0` = 116.7 kg. Divide by 1000 on ingest | 2026-08-02 |
+| 1 | Metrics this watch reports | All of: stats, sleep, hrv, rhr, stress, spo2, respiration, steps, floors, body_battery, training_status, training_readiness, devices | 2026-08-02 |
+| 1 | VO2 max source | **NOT `get_max_metrics` (returns `[]`).** It is at `training_status.mostRecentVO2Max.generic.vo2MaxPreciseValue` = 35.3 | 2026-08-02 |
+| 1 | Readiness source | Garmin supplies it directly — `get_training_readiness` returns `score`, `level`, `acuteLoad`, `hrvWeeklyAverage`, `recoveryTime`. No need to compute a composite | 2026-08-02 |
+| 1 | Weigh-in cadence | **Sparse and MANUAL.** Zero weigh-ins in the 3-day window; last was 2026-07-28, `sourceType: "MANUAL"`. See the note below — this affects the projection feature | 2026-08-02 |
+| 1 | Activities in window | `[]` — endpoint healthy, simply no activities logged in 3 days. **Not** an unsupported metric | 2026-08-02 |
 | 2 | Nutracheck writes to HealthKit | **YES — `Dietary Energy` present in the write list** | 2026-08-02 |
 | 2 | Which nutrition types it writes | *pending — need the rest of the list (protein / carbs / fat) to know if macros are viable* | |
 | 2 | End-to-end proof (log 137 kcal, see it in Health) | *pending — permission granted is not the same as data written* | |
@@ -153,4 +157,26 @@ Fill in as you go.
 | 3 | Timestamp format | | |
 | 4 | Placeholder reads work in-container | | |
 
-**Gate:** Phase 1a does not start until rows 1–3 are filled in. Row 4 can trail.
+**Gate:** Phase 1b does not start until rows 1–3 are filled in. Row 4 can trail.
+
+### Note — the weight projection needs weigh-ins to exist
+
+Discovery found **no weigh-ins at all** in the sampled window; the only weight value
+came from `previousDateWeight` (2026-07-28, entered manually). The design requires at
+least 4 weigh-ins spanning 21 days before it will draw a trend line, and it returns
+`None` rather than guessing when that is not met.
+
+That threshold is correct and should not be lowered — a trend fitted to two manual
+weigh-ins is noise presented as fact. But it does mean the Energy page's weight trend
+and projected goal date stay blank until weigh-ins accumulate. Roughly weekly is the
+practical minimum; more often is better, since Theil–Sen tolerates the day-to-day
+noise that makes daily weighing feel useless.
+
+Everything else on the Energy page — calories in, calories out, net, rolling average,
+cumulative deficit — works without any weigh-ins.
+
+### Note — `previousDateWeight` is a useful fallback
+
+The weigh-in endpoint returns `previousDateWeight` alongside the window. The ingester
+should record it so "last known weight" is available even when the window is empty,
+distinguishing "no weight ever" from "no weight recently".
