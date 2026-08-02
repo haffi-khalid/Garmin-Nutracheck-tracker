@@ -1,0 +1,34 @@
+# Development overrides. Compose discovers this file automatically alongside
+# compose.yaml, so `docker compose up` picks it up with no extra flags.
+#
+# Source is bind-mounted and PYTHONPATH puts it ahead of site-packages, so edits
+# in VS Code take effect without a rebuild. This is also what lets
+# `alembic revision --autogenerate` write migration files back to the host.
+
+services:
+  db:
+    ports:
+      # Exposed for a local SQL client / VS Code extension. Not exposed in
+      # compose.yaml, because production has no reason to publish the database.
+      - "5432:5432"
+
+  web:
+    volumes:
+      - ./src:/app/src
+      - ./alembic.ini:/app/alembic.ini
+      - tokens:/tokens:ro
+    environment:
+      PYTHONPATH: /app/src
+      LOG_LEVEL: DEBUG
+    command:
+      - sh
+      - -c
+      - "alembic upgrade head && uvicorn garmin_console.web.app:app --host 0.0.0.0 --port 8000 --reload --reload-dir /app/src"
+
+  ingest:
+    volumes:
+      - ./src:/app/src
+      - ./alembic.ini:/app/alembic.ini
+      - tokens:/tokens
+    environment:
+      PYTHONPATH: /app/src

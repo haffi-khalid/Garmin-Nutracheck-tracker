@@ -1,0 +1,39 @@
+# A superset of .gitignore. A `COPY . .` with .env present bakes credentials
+# into an image layer, recoverable via `docker history` by anyone who gets the
+# image.
+
+# Secrets
+.env
+.env.*
+!.env.example
+tokens/
+.garminconnect/
+garmin_tokens.json
+discovery/
+backups/
+*.dump
+
+# VCS and CI
+.git/
+.github/
+.gitignore
+.gitattributes
+
+# Not needed at runtime -- keeps the build context small and the image clean
+tests/
+docs/
+k8s/
+charts/
+scripts/
+.venv/
+.venv-discovery/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.vscode/
+.idea/
+.claude/
+# NOTE: README.md is intentionally NOT ignored -- pyproject.toml declares it as
+# the project readme, so hatchling needs it in the build context.

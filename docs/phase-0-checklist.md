@@ -143,8 +143,9 @@ Fill in as you go.
 | 1 | `active + bmr == total` holds | | |
 | 1 | Weight unit (kg / g) | | |
 | 1 | Metrics this watch reports | | |
-| 2 | Nutracheck writes to HealthKit | | |
-| 2 | Which nutrition types it writes | | |
+| 2 | Nutracheck writes to HealthKit | **YES — `Dietary Energy` present in the write list** | 2026-08-02 |
+| 2 | Which nutrition types it writes | *pending — need the rest of the list (protein / carbs / fat) to know if macros are viable* | |
+| 2 | End-to-end proof (log 137 kcal, see it in Health) | *pending — permission granted is not the same as data written* | |
 | 3 | Real export path | | |
 | 3 | Automation name | | |
 | 3 | Carbohydrates present | | |

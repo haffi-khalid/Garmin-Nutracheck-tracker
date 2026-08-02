@@ -1,0 +1,66 @@
+[project]
+name = "garmin-console"
+version = "0.1.0"
+description = "Self-hosted dashboard joining Garmin Connect health data with Nutracheck calorie data"
+readme = "README.md"
+# garminconnect declares requires_python >=3.12. The image pins 3.12 for wheel
+# availability; the host may run newer for tooling.
+requires-python = ">=3.12"
+
+dependencies = [
+    # Web
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.34",
+    "jinja2>=3.1",
+    # Data
+    "sqlalchemy>=2.0.36",
+    "alembic>=1.14",
+    "psycopg[binary]>=3.2",
+    # Config and logging
+    "pydantic-settings>=2.7",
+    "structlog>=24.4",
+    # Timezone data. python:3.12-slim does not reliably ship tzdata, and without
+    # it ZoneInfo("Europe/London") raises and TZ silently falls back to UTC --
+    # which moves date.today() to the previous day between 00:00 and 01:00 BST.
+    "tzdata>=2025.1",
+    # Garmin. garth is deprecated as of 2026-03-27 and is NOT a dependency of
+    # garminconnect any more -- do not add it. curl_cffi is required for TLS
+    # impersonation and must be declared explicitly, not left to transitive
+    # resolution.
+    "garminconnect>=0.3.8",
+    "curl-cffi>=0.16",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.25",
+    "httpx>=0.28",
+    "ruff>=0.9",
+    "mypy>=1.14",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/garmin_console"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Live API tests are opt-in. The default run must never touch Garmin.
+markers = ["integration: hits real external services; excluded by default"]
+addopts = "-m 'not integration'"

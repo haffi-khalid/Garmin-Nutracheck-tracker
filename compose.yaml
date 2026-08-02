@@ -1,0 +1,65 @@
+name: garmin-console
+
+services:
+  db:
+    image: postgres:16.9-bookworm@sha256:253815cf7579ffa05e1673d92e78d37273e61be0e4414e9a1449337d7925be94
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      # TZ is deliberately NOT set here. A container-local TZ changes now() and
+      # AT TIME ZONE semantics and makes TIMESTAMP WITHOUT TIME ZONE ambiguous
+      # across the October DST fallback, when 01:30 happens twice.
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # depends_on alone waits only for the container to START. Without this
+      # healthcheck the first web boot after `compose up` hits connection refused.
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+  web:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - tokens:/tokens:ro
+    command:
+      - sh
+      - -c
+      - "alembic upgrade head && uvicorn garmin_console.web.app:app --host 0.0.0.0 --port 8000"
+
+  # Short-lived. Run with:  docker compose run --rm ingest sync
+  #
+  # NOTE the absence of `restart:`. This is deliberate and important: a
+  # restarting ingest container against an expired token is the account-lockout
+  # scenario. The profile keeps it out of `docker compose up`.
+  ingest:
+    build: .
+    profiles: ["tools"]
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - tokens:/tokens
+      # Phase 2: the iCloud export folder, read-only. The reader never writes
+      # here -- a processed/ folder inside a synced directory would upload to
+      # Apple, sync back to the phone, and fight the exporter's own file
+      # regeneration.
+      # - ${NUTRITION_HOST_DIR:-./.nutrition-placeholder}:/data/icloud:ro
+    entrypoint: ["python", "-m", "garmin_console.ingest"]
+
+volumes:
+  pgdata:
+  # Holds the Garmin OAuth refresh token. This is a credential store.
+  tokens:
